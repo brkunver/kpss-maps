@@ -1,10 +1,11 @@
 import { useRef, useState } from "react"
-import { getProvince, provinces } from "../data/provinces"
+import { areProvincesNeighbors, getProvince, provinces } from "../data/provinces"
 import {
   BOUNDARY_BONUS,
   MAX_LOCATE_TOTAL_SCORE,
   MAX_QUESTION_SCORE,
   MAX_TOTAL_SCORE,
+  NEIGHBOR_SCORE,
   TOTAL_ROUNDS,
   type GameMode,
 } from "../lib/game-config"
@@ -90,16 +91,18 @@ export function useGameSession(mode: GameMode, onFinish: (summary: GameSummary) 
     }
 
     const correct = givenProvince.id === currentProvince.id
+    const neighbor = !correct && areProvincesNeighbors(currentProvince.id, givenProvince.id)
 
     setAnswers(previous => [
       ...previous,
       {
         mode: "select",
         provinceId: currentProvince.id,
-        score: correct ? MAX_QUESTION_SCORE : 0,
+        score: correct ? MAX_QUESTION_SCORE : neighbor ? NEIGHBOR_SCORE : 0,
         distanceKm: null,
         guess: null,
         correct,
+        neighbor,
         givenProvinceId: givenProvince.id,
         givenText: null,
       },
@@ -118,16 +121,18 @@ export function useGameSession(mode: GameMode, onFinish: (summary: GameSummary) 
     }
 
     const correct = givenProvince.id === currentProvince.id
+    const neighbor = !correct && areProvincesNeighbors(currentProvince.id, givenProvince.id)
 
     setAnswers(previous => [
       ...previous,
       {
         mode: "type",
         provinceId: currentProvince.id,
-        score: correct ? MAX_QUESTION_SCORE : 0,
+        score: correct ? MAX_QUESTION_SCORE : neighbor ? NEIGHBOR_SCORE : 0,
         distanceKm: null,
         guess: null,
         correct,
+        neighbor,
         givenProvinceId: givenProvince.id,
         givenText: givenProvince.name,
       },

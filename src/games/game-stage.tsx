@@ -3,7 +3,7 @@ import { useEffect, useRef, type RefObject } from "react"
 import { ProvinceCombobox } from "../components/province-combobox"
 import { TurkeyMap } from "../components/turkey-map"
 import { getProvince, type Province } from "../data/provinces"
-import type { GameMode } from "../lib/game-config"
+import { MAX_QUESTION_SCORE, NEIGHBOR_SCORE, type GameMode } from "../lib/game-config"
 import { formatDistance, formatNumber } from "../lib/format"
 import { getDistanceTier } from "../lib/geo"
 import type { GameAnswer, GamePhase } from "./types"
@@ -45,6 +45,12 @@ function getAnnouncement(answer: GameAnswer | null) {
     const bonusText = answer.bonusScore > 0 ? ` İl sınırları içi bonus: ${answer.bonusScore} puan.` : ""
 
     return `${target.name}: ${answer.score} puan. Tahminin gerçek konumdan ${formatDistance(answer.distanceKm)} uzakta.${bonusText}`
+  }
+
+  if (!answer.correct && answer.neighbor) {
+    const given = getProvince(answer.givenProvinceId)
+
+    return `Doğru cevap ${target.name}. ${given?.name ?? "Seçtiğin il"} komşu il olduğu için ${answer.score} puan kazandın.`
   }
 
   return `${answer.correct ? "Doğru" : "Yanlış"}. Doğru cevap ${target.name}. ${answer.score} puan.`
@@ -134,7 +140,10 @@ export function GameStage({ mode, session }: GameStageProps) {
             Sınırlardan bul
           </p>
           <h2 className={getTitleClass(province.name, "prompt-title")}>{province.name}</h2>
-          <p className="prompt-text">Haritada bu ilin sınırını bul ve üzerine dokun. Tek deneme hakkın var.</p>
+          <p className="prompt-text">
+            Haritada bu ilin sınırını bul ve üzerine dokun. Doğru il {formatNumber(MAX_QUESTION_SCORE)} puan, komşu bir
+            il {formatNumber(NEIGHBOR_SCORE)} puan kazandırır. Tek deneme hakkın var.
+          </p>
           <div className="prompt-note">
             <span className="prompt-note__dot" aria-hidden="true" />
             Küçük iller için haritayı yakınlaştırabilirsin.
@@ -150,7 +159,10 @@ export function GameStage({ mode, session }: GameStageProps) {
           Boyalı il
         </p>
         <h2 className="prompt-title prompt-title--question">Boyalı il hangisi?</h2>
-        <p className="prompt-text">Haritada yanıp sönen ili tanı ve adını yaz.</p>
+        <p className="prompt-text">
+          Haritada yanıp sönen ili tanı ve adını yaz. Doğru il {formatNumber(MAX_QUESTION_SCORE)} puan, komşu bir il{" "}
+          {formatNumber(NEIGHBOR_SCORE)} puan kazandırır.
+        </p>
         <ProvinceCombobox key={index} onPick={picked => session.submitType(picked.id)} />
       </div>
     )
@@ -199,10 +211,15 @@ export function GameStage({ mode, session }: GameStageProps) {
       return null
     }
 
+    const isNeighbor = !answer.correct && answer.neighbor
     let explanation = `${target.name} ilini doğru bildin.`
 
-    if (!answer.correct && answer.mode === "select") {
+    if (isNeighbor && answer.mode === "select") {
+      explanation = `Haritada ${given?.name ?? "komşu bir ili"} seçtin. Doğru cevap ${target.name}. Komşu il olduğu için ${answer.score} puan kazandın.`
+    } else if (!answer.correct && answer.mode === "select") {
       explanation = `Haritada ${given?.name ?? "yanlış bir ili"} seçtin. Doğru cevap ${target.name}.`
+    } else if (isNeighbor && answer.mode === "type") {
+      explanation = `Boyalı il ${target.name} idi. ${given?.name ?? answer.givenText} komşu il olduğu için ${answer.score} puan kazandın.`
     } else if (!answer.correct && answer.mode === "type") {
       explanation = `Cevabın: ${answer.givenText}. Doğru cevap: ${target.name}.`
     } else if (answer.correct && answer.mode === "type") {
@@ -213,13 +230,13 @@ export function GameStage({ mode, session }: GameStageProps) {
       <div className="feedback">
         <div className="feedback__top">
           <p className="prompt-kicker">SONUÇ</p>
-          <span className={`result-badge result-badge--${answer.correct ? "correct" : "wrong"}`}>
-            {answer.correct ? "Doğru" : "Yanlış"}
+          <span className={`result-badge result-badge--${answer.correct ? "correct" : isNeighbor ? "near" : "wrong"}`}>
+            {answer.correct ? "Doğru" : isNeighbor ? "Komşu il" : "Yanlış"}
           </span>
         </div>
         <div className="feedback__score">
           <strong>
-            {answer.correct ? "+" : ""}
+            {answer.score > 0 ? "+" : ""}
             {formatNumber(answer.score)}
           </strong>
           <span>puan</span>

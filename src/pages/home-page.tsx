@@ -297,7 +297,8 @@ function ScoringSection() {
             <Flag size={17} aria-hidden="true" />
             <span>
               Grafik temel puanı gösterir; il sınırı içi tahminlere <strong>+50</strong> bonus eklenir. Sınırlardan Seç
-              ve Şehri Yaz&apos;da doğru cevap <strong>1000</strong>, yanlış cevap <strong>0</strong> puandır.
+              ve Şehri Yaz&apos;da doğru il <strong>1000</strong>, komşu il <strong>100</strong>, diğer yanlışlar{" "}
+              <strong>0</strong> puandır.
             </span>
           </p>
         </div>

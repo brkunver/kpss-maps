@@ -20,6 +20,7 @@ export type SelectAnswer = {
   distanceKm: null
   guess: null
   correct: boolean
+  neighbor: boolean
   givenProvinceId: string
   givenText: null
 }
@@ -31,6 +32,7 @@ export type TypeAnswer = {
   distanceKm: null
   guess: null
   correct: boolean
+  neighbor: boolean
   givenProvinceId: string
   givenText: string
 }

@@ -17,12 +17,12 @@ const HELP_ITEMS = [
   {
     mode: "select" as const,
     icon: MousePointerClick,
-    steps: "Sorulan ilin sınırını haritada bul ve üzerine dokun. Tek deneme hakkın var.",
+    steps: "Sorulan ilin sınırını haritada bul ve üzerine dokun. Doğru il 1000, komşu il 100 puan kazandırır.",
   },
   {
     mode: "type" as const,
     icon: TextCursorInput,
-    steps: "Boyalı ili tanı, adını yaz. Önerilerden seçebilir veya Enter'a basabilirsin.",
+    steps: "Boyalı ili tanı, adını yaz. Doğru il 1000, komşu il 100 puan kazandırır.",
   },
 ]
 
@@ -73,8 +73,9 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
               bonus puan kazanırsın. 81 ilin toplamı en fazla 85.050 puandır.
             </p>
             <p>
-              <strong>Sınırlardan Seç</strong> ve <strong>Şehri Yaz</strong> oyunlarında doğru cevap 1000, yanlış cevap
-              0 puandır; toplam en fazla 81.000 puandır. Her turda 81 ilin tamamı rastgele sırayla sorulur.
+              <strong>Sınırlardan Seç</strong> ve <strong>Şehri Yaz</strong> oyunlarında doğru il 1000, doğru ilin
+              komşusu 100, diğer yanlış cevaplar 0 puandır. Bu iki oyunda toplam en fazla 81.000 puandır. Her turda 81
+              ilin tamamı rastgele sırayla sorulur.
             </p>
           </section>
 

@@ -19,12 +19,18 @@ const INTRO_STEPS: Record<GameMode, Array<{ title: string; text: string }>> = {
   select: [
     { title: "İli oku.", text: "Sorulan ilin adı ekranda belirir." },
     { title: "Sınırı seç.", text: "81 ilin sınırları açık haritada doğru ili bulup üzerine dokun." },
-    { title: "Sonucu gör.", text: "Doğruysa yeşil; yanlışsa seçtiğin kırmızı, doğrusu yeşil görünür." },
+    {
+      title: "Sonucu gör.",
+      text: "Doğru il 1000, komşu il 100 puan; yanlışsa seçtiğin kırmızı, doğrusu yeşil görünür.",
+    },
   ],
   type: [
     { title: "Boyalı ili tanı.", text: "Haritada yanıp sönen tek il senin sorun." },
     { title: "Adını yaz.", text: "Önerilerden seç ya da adı tam yazıp Enter'a bas." },
-    { title: "Sonucu gör.", text: "Doğru cevap 1000 puan; yanlışsa doğru ilin adını ve yerini görürsün." },
+    {
+      title: "Sonucu gör.",
+      text: "Doğru il 1000, komşu il 100 puan; diğer yanlışlarda doğru ilin adını ve yerini görürsün.",
+    },
   ],
 }
 
@@ -32,8 +38,8 @@ const INTRO_TIPS: Record<GameMode, string> = {
   locate:
     "İlin merkezine yaklaştıkça puanın artar; il sınırları içinde tahmin yaparsan +50 bonus kazanırsın. 81 ilin tamamı bir kez sorulur.",
   select:
-    "Küçük illerde yakınlaşmak için haritayı iki parmakla büyüt veya + düğmesini kullan. Her il için tek deneme hakkın var.",
-  type: "Türkçe karakter yazmak zorunda değilsin: “Sanliurfa” da Şanlıurfa'yı, “Istanbul” da İstanbul'u bulur.",
+    "Küçük illerde yakınlaşmak için haritayı iki parmakla büyüt veya + düğmesini kullan. Doğru ilin komşusunu seçersen 100 puan kazanırsın; her il için tek deneme hakkın var.",
+  type: "Türkçe karakter yazmak zorunda değilsin: “Sanliurfa” da Şanlıurfa'yı, “Istanbul” da İstanbul'u bulur. Doğru ilin komşusunu bilirsen 100 puan kazanırsın.",
 }
 
 const ART_LABELS: Record<GameMode, string> = {

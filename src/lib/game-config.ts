@@ -12,6 +12,7 @@ export type GameInfo = {
 
 export const TOTAL_ROUNDS = 81
 export const MAX_QUESTION_SCORE = 1000
+export const NEIGHBOR_SCORE = 100
 export const SCORE_DECAY_KM = 200
 export const BOUNDARY_BONUS = 50
 export const MAX_LOCATE_QUESTION_SCORE = MAX_QUESTION_SCORE + BOUNDARY_BONUS
@@ -33,7 +34,7 @@ export const GAME_INFO: Record<GameMode, GameInfo> = {
     shortTitle: "Sınırlardan Seç",
     tag: "Haritadan seçme",
     description:
-      "81 ilin sınırı açık. Sorulan ili haritada bulup üzerine dokun. Doğruysa 1000 puan, değilse doğru sınırı görürsün.",
+      "81 ilin sınırı açık. Sorulan ili haritada bulup üzerine dokun. Doğru il 1000, komşu il 100 puan kazandırır; değilse doğru sınırı görürsün.",
   },
   type: {
     id: "type",
@@ -41,7 +42,7 @@ export const GAME_INFO: Record<GameMode, GameInfo> = {
     shortTitle: "Şehri Yaz",
     tag: "İsim yazma",
     description:
-      "Haritada boyalı duran ili tanı, adını yaz. Otomatik tamamlama sana yol gösterir; seçtiğin an cevabın sayılır.",
+      "Haritada boyalı duran ili tanı, adını yaz. Otomatik tamamlama sana yol gösterir; doğru il 1000, komşu il 100 puan kazandırır.",
   },
 }
 
