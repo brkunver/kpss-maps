@@ -1,0 +1,48 @@
+:root {
+  --ink: #0e2b33;
+  --ink-2: #123842;
+  --ink-3: #1b4a55;
+  --ink-soft: #3f5d64;
+  --ink-mute: #587279;
+  --mist: #eaf3ee;
+  --mist-2: #f2f7f3;
+  --paper: #fbfdf9;
+  --sea: #cfe5dc;
+  --sea-2: #bcd9cd;
+  --cream: #f8f4e9;
+  --coral: #ff5c3a;
+  --coral-ink: #b93a1f;
+  --coral-soft: #ffe0d6;
+  --sun: #ffc857;
+  --sun-soft: #fff1cf;
+  --green: #2a9d74;
+  --green-ink: #1b6b50;
+  --green-soft: #d9f0e5;
+  --red: #d64836;
+  --red-soft: #fbe1dc;
+  --teal: #7fd4c1;
+  --line: rgba(14, 43, 51, 0.12);
+  --line-strong: rgba(14, 43, 51, 0.22);
+  --line-light: rgba(234, 243, 238, 0.14);
+  --shadow-sm: 0 1px 2px rgba(14, 43, 51, 0.08), 0 4px 12px rgba(14, 43, 51, 0.06);
+  --shadow-md: 0 2px 4px rgba(14, 43, 51, 0.06), 0 14px 34px rgba(14, 43, 51, 0.12);
+  --shadow-lg: 0 4px 8px rgba(14, 43, 51, 0.08), 0 28px 60px rgba(14, 43, 51, 0.24);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --font-display: "Bricolage Grotesque Variable", "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Consolas", monospace;
+  --container: 1180px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --topbar-h: 58px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-ring: var(--coral);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --topbar-h: 68px;
+  }
+}
