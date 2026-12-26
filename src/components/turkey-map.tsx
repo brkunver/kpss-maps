@@ -261,7 +261,9 @@ export function TurkeyMap({
       return
     }
 
+    const renderer = L.svg({ padding: 2 })
     const map = L.map(container, {
+      renderer,
       zoomControl: false,
       attributionControl: false,
       zoomAnimation: false,
@@ -420,16 +422,20 @@ export function TurkeyMap({
           }),
         )
 
-        const bounds = L.latLngBounds(guessPoint, targetPoint).extend(provinceBoundsById.get(target.id) ?? targetPoint)
+        if (!window.matchMedia("(min-width: 900px)").matches) {
+          const bounds = L.latLngBounds(guessPoint, targetPoint).extend(
+            provinceBoundsById.get(target.id) ?? targetPoint,
+          )
 
-        programmaticRef.current = true
-        map.fitBounds(bounds, {
-          padding: [44, 44],
-          maxZoom: baseZoomRef.current + 1.2,
-          animate: true,
-          duration: 0.45,
-        })
-        programmaticRef.current = false
+          programmaticRef.current = true
+          map.fitBounds(bounds, {
+            padding: [44, 44],
+            maxZoom: baseZoomRef.current + 1.2,
+            animate: true,
+            duration: 0.45,
+          })
+          programmaticRef.current = false
+        }
       }
 
       return

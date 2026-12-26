@@ -67,13 +67,14 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
           <section className="help-note" aria-label="Puanlama">
             <h3 className="help-note__title">Puanlama</h3>
             <p>
-              <strong>Boş Haritada Bul:</strong> Her soru 1000 puan değerinde. Puan, tahminin ile ilin merkezi
+              <strong>Boş Haritada Bul:</strong> Her soru 1000 temel puan değerinde. Puan, tahminin ile ilin merkezi
               arasındaki kuş uçuşu mesafeye göre hesaplanır: <code>1000 × e^(−mesafe ÷ 200)</code>. 0 km tam 1000 puan;
-              100 km 607 puan; 200 km 368 puan; 400 km 135 puandır. 81 ilin toplamı en fazla 81.000 puandır.
+              100 km 607 puan; 200 km 368 puan; 400 km 135 puandır. Tahminin il sınırları içinde kalırsa ayrıca +50
+              bonus puan kazanırsın. 81 ilin toplamı en fazla 85.050 puandır.
             </p>
             <p>
               <strong>Sınırlardan Seç</strong> ve <strong>Şehri Yaz</strong> oyunlarında doğru cevap 1000, yanlış cevap
-              0 puandır. Her turda 81 ilin tamamı rastgele sırayla sorulur.
+              0 puandır; toplam en fazla 81.000 puandır. Her turda 81 ilin tamamı rastgele sırayla sorulur.
             </p>
           </section>
 

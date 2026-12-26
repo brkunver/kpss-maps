@@ -5,6 +5,7 @@ export type LocateAnswer = {
   mode: "locate"
   provinceId: string
   score: number
+  bonusScore: number
   distanceKm: number
   guess: Coordinates
   correct: null
@@ -50,27 +51,16 @@ export type GameSummary = {
 }
 
 export type LocateHighlights = {
-  closest: LocateAnswer | null
-  farthest: LocateAnswer | null
+  best: LocateAnswer[]
+  worst: LocateAnswer[]
 }
 
 export function getLocateHighlights(answers: readonly GameAnswer[]): LocateHighlights {
-  let closest: LocateAnswer | null = null
-  let farthest: LocateAnswer | null = null
+  const locateAnswers = answers.filter((answer): answer is LocateAnswer => answer.mode === "locate")
+  const sorted = [...locateAnswers].sort((first, second) => first.distanceKm - second.distanceKm)
 
-  for (const answer of answers) {
-    if (answer.mode !== "locate") {
-      continue
-    }
-
-    if (!closest || answer.distanceKm < closest.distanceKm) {
-      closest = answer
-    }
-
-    if (!farthest || answer.distanceKm > farthest.distanceKm) {
-      farthest = answer
-    }
+  return {
+    best: sorted.slice(0, 5),
+    worst: sorted.slice(-5).reverse(),
   }
-
-  return { closest, farthest }
 }

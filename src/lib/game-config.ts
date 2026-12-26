@@ -13,7 +13,10 @@ export type GameInfo = {
 export const TOTAL_ROUNDS = 81
 export const MAX_QUESTION_SCORE = 1000
 export const SCORE_DECAY_KM = 200
+export const BOUNDARY_BONUS = 50
+export const MAX_LOCATE_QUESTION_SCORE = MAX_QUESTION_SCORE + BOUNDARY_BONUS
 export const MAX_TOTAL_SCORE = TOTAL_ROUNDS * MAX_QUESTION_SCORE
+export const MAX_LOCATE_TOTAL_SCORE = TOTAL_ROUNDS * MAX_LOCATE_QUESTION_SCORE
 
 export const GAME_INFO: Record<GameMode, GameInfo> = {
   locate: {

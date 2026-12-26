@@ -5,7 +5,7 @@ import { getProvince } from "../data/provinces"
 import { GAME_INFO, getRating } from "../lib/game-config"
 import { formatClock, formatDistance, formatNumber } from "../lib/format"
 import type { ScoreRecord } from "../lib/score-store"
-import { getLocateHighlights, type GameSummary } from "./types"
+import { getLocateHighlights, type GameSummary, type LocateAnswer } from "./types"
 
 type GameResultProps = {
   summary: GameSummary
@@ -50,6 +50,43 @@ function Stat({ label, value, wide = false }: { label: string; value: string; wi
   )
 }
 
+function getRankedEntries(answers: LocateAnswer[]) {
+  return answers.flatMap(answer => {
+    const province = getProvince(answer.provinceId)
+
+    return province ? [{ answer, province }] : []
+  })
+}
+
+function RankingList({ title, answers, tone }: { title: string; answers: LocateAnswer[]; tone: "best" | "worst" }) {
+  const entries = getRankedEntries(answers)
+
+  return (
+    <section className={`result-ranking result-ranking--${tone}`} aria-label={title}>
+      <h3 className="result-ranking__title">{title}</h3>
+      <ol className="result-ranking__list">
+        {entries.map(({ answer, province }, index) => (
+          <li key={province.id} className="result-ranking__item">
+            <span className="result-ranking__rank" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span className="result-ranking__province">
+              <strong>{province.name}</strong>
+              <small>
+                {province.id} · {formatDistance(answer.distanceKm)}
+              </small>
+            </span>
+            <span className="result-ranking__score">
+              {formatNumber(answer.score)}
+              <small>puan</small>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
 export function GameResult({ summary, record, onRestart }: GameResultProps) {
   const info = GAME_INFO[summary.mode]
   const ratio = summary.score / summary.maxScore
@@ -62,9 +99,6 @@ export function GameResult({ summary, record, onRestart }: GameResultProps) {
     .filter((entry): entry is { answer: typeof entry.answer; province: NonNullable<typeof entry.province> } =>
       Boolean(entry.province),
     )
-
-  const closestProvince = highlights.closest ? getProvince(highlights.closest.provinceId) : undefined
-  const farthestProvince = highlights.farthest ? getProvince(highlights.farthest.provinceId) : undefined
 
   return (
     <main id="main" className="game-main game-main--result" tabIndex={-1}>
@@ -121,28 +155,14 @@ export function GameResult({ summary, record, onRestart }: GameResultProps) {
                     value={summary.avgDistanceKm === null ? "—" : formatDistance(summary.avgDistanceKm)}
                   />
                   <Stat label="Süre" value={formatClock(summary.durationSec)} />
-                  <Stat
-                    label="En isabetli tahminin"
-                    wide
-                    value={
-                      highlights.closest && closestProvince
-                        ? `${closestProvince.name} · ${formatDistance(highlights.closest.distanceKm)} · ${formatNumber(highlights.closest.score)} puan`
-                        : "—"
-                    }
-                  />
-                  <Stat
-                    label="En uzak tahminin"
-                    wide
-                    value={
-                      highlights.farthest && farthestProvince
-                        ? `${farthestProvince.name} · ${formatDistance(highlights.farthest.distanceKm)} · ${formatNumber(highlights.farthest.score)} puan`
-                        : "—"
-                    }
-                  />
+                </div>
+                <div className="result-rankings">
+                  <RankingList title="En iyi 5 tahminin" answers={highlights.best} tone="best" />
+                  <RankingList title="En kötü 5 tahminin" answers={highlights.worst} tone="worst" />
                 </div>
                 <p className="result-hint">
-                  Daha yüksek puan için ilin merkezine yakın işaretlemeye çalış. Her yeni turda 81 il yeniden
-                  karıştırılır.
+                  Daha yüksek puan için ilin merkezine yakın işaretlemeye çalış; il sınırı içinde kalan tahminlerin
+                  ekstra bonus kazanır. Her yeni turda 81 il yeniden karıştırılır.
                 </p>
               </>
             ) : (

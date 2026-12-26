@@ -1,7 +1,8 @@
 import { CircleHelp, Play } from "lucide-react"
 import { MapArt } from "../components/map-art"
 import { ScoreHistory } from "../components/score-history"
-import { GAME_INFO, type GameMode } from "../lib/game-config"
+import { GAME_INFO, MAX_LOCATE_TOTAL_SCORE, MAX_TOTAL_SCORE, type GameMode } from "../lib/game-config"
+import { formatNumber } from "../lib/format"
 
 type GameIntroProps = {
   mode: GameMode
@@ -29,7 +30,7 @@ const INTRO_STEPS: Record<GameMode, Array<{ title: string; text: string }>> = {
 
 const INTRO_TIPS: Record<GameMode, string> = {
   locate:
-    "İlin merkezine yaklaştıkça puanın artar. 81 ilin tamamı bir kez sorulur; toplam puanın tur sonunda hesaplanır.",
+    "İlin merkezine yaklaştıkça puanın artar; il sınırları içinde tahmin yaparsan +50 bonus kazanırsın. 81 ilin tamamı bir kez sorulur.",
   select:
     "Küçük illerde yakınlaşmak için haritayı iki parmakla büyüt veya + düğmesini kullan. Her il için tek deneme hakkın var.",
   type: "Türkçe karakter yazmak zorunda değilsin: “Sanliurfa” da Şanlıurfa'yı, “Istanbul” da İstanbul'u bulur.",
@@ -68,7 +69,7 @@ export function GameIntro({ mode, onStart, onHelp }: GameIntroProps) {
             <p className="intro-hero__meta">
               <span>81 soru</span>
               <span>~10–15 dk</span>
-              <span>en fazla 81.000 puan</span>
+              <span>en fazla {formatNumber(mode === "locate" ? MAX_LOCATE_TOTAL_SCORE : MAX_TOTAL_SCORE)} puan</span>
             </p>
           </div>
 

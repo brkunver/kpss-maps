@@ -1,3 +1,4 @@
+import type { Geometry, Position } from "geojson"
 import { SCORE_DECAY_KM } from "./game-config"
 
 const EARTH_RADIUS_KM = 6371
@@ -33,6 +34,55 @@ export function scoreForDistance(distanceKm: number) {
   const score = Math.round(1000 * Math.exp(-distanceKm / SCORE_DECAY_KM))
 
   return Math.min(1000, Math.max(0, score))
+}
+
+function pointInRing(point: Coordinates, ring: Position[]) {
+  let inside = false
+
+  for (let index = 0, previous = ring.length - 1; index < ring.length; previous = index++) {
+    const currentPoint = ring[index]
+    const previousPoint = ring[previous]
+
+    if (!currentPoint || !previousPoint) {
+      continue
+    }
+
+    const currentLng = currentPoint[0] ?? 0
+    const currentLat = currentPoint[1] ?? 0
+    const previousLng = previousPoint[0] ?? 0
+    const previousLat = previousPoint[1] ?? 0
+    const crossesRay =
+      currentLat > point.lat !== previousLat > point.lat &&
+      point.lng < ((previousLng - currentLng) * (point.lat - currentLat)) / (previousLat - currentLat) + currentLng
+
+    if (crossesRay) {
+      inside = !inside
+    }
+  }
+
+  return inside
+}
+
+function pointInPolygon(point: Coordinates, rings: Position[][]) {
+  const outer = rings[0]
+
+  if (!outer || !pointInRing(point, outer)) {
+    return false
+  }
+
+  return !rings.slice(1).some(hole => pointInRing(point, hole))
+}
+
+export function isPointInGeometry(geometry: Geometry, point: Coordinates) {
+  if (geometry.type === "Polygon") {
+    return pointInPolygon(point, geometry.coordinates)
+  }
+
+  if (geometry.type === "MultiPolygon") {
+    return geometry.coordinates.some(polygon => pointInPolygon(point, polygon))
+  }
+
+  return false
 }
 
 export function getDistanceTier(distanceKm: number): DistanceTier {

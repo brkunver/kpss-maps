@@ -1,7 +1,14 @@
 import { useRef, useState } from "react"
 import { getProvince, provinces } from "../data/provinces"
-import { MAX_QUESTION_SCORE, MAX_TOTAL_SCORE, TOTAL_ROUNDS, type GameMode } from "../lib/game-config"
-import { haversineKm, scoreForDistance, type Coordinates } from "../lib/geo"
+import {
+  BOUNDARY_BONUS,
+  MAX_LOCATE_TOTAL_SCORE,
+  MAX_QUESTION_SCORE,
+  MAX_TOTAL_SCORE,
+  TOTAL_ROUNDS,
+  type GameMode,
+} from "../lib/game-config"
+import { haversineKm, isPointInGeometry, scoreForDistance, type Coordinates } from "../lib/geo"
 import { shuffle } from "../lib/random"
 import type { GameAnswer, GamePhase, GameStatus, GameSummary, LocateAnswer } from "./types"
 
@@ -18,7 +25,7 @@ function buildSummary(mode: GameMode, answers: GameAnswer[], durationSec: number
   return {
     mode,
     score,
-    maxScore: MAX_TOTAL_SCORE,
+    maxScore: mode === "locate" ? MAX_LOCATE_TOTAL_SCORE : MAX_TOTAL_SCORE,
     rounds: TOTAL_ROUNDS,
     answers,
     correctCount,
@@ -55,10 +62,12 @@ export function useGameSession(mode: GameMode, onFinish: (summary: GameSummary) 
     }
 
     const distanceKm = haversineKm(guess, { lat: currentProvince.lat, lng: currentProvince.lng })
+    const bonusScore = isPointInGeometry(currentProvince.feature.geometry, guess) ? BOUNDARY_BONUS : 0
     const answer: LocateAnswer = {
       mode: "locate",
       provinceId: currentProvince.id,
-      score: scoreForDistance(distanceKm),
+      score: scoreForDistance(distanceKm) + bonusScore,
+      bonusScore,
       distanceKm,
       guess,
       correct: null,

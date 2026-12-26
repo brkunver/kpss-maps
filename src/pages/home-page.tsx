@@ -17,7 +17,7 @@ import { Logo } from "../components/logo"
 import { MapArt } from "../components/map-art"
 import { ScoreChart } from "../components/score-chart"
 import { ScoreTabs } from "../components/score-tabs"
-import { GAME_INFO, GAME_MODES } from "../lib/game-config"
+import { GAME_INFO, GAME_MODES, MAX_LOCATE_TOTAL_SCORE } from "../lib/game-config"
 import { formatNumber } from "../lib/format"
 import { scoreForDistance } from "../lib/geo"
 
@@ -33,7 +33,7 @@ const SCORING_FACTS = [
   {
     icon: Route,
     title: "Mesafe arttıkça puan azalır",
-    text: "Tahminin ilin merkezine ne kadar yakınsa o kadar yüksek puan alırsın. 0 km tam 1000 puandır.",
+    text: "Tahminin ilin merkezine ne kadar yakınsa o kadar yüksek puan alırsın. 0 km tam 1000 puandır; il sınırları içinde kalırsan +50 bonus kazanırsın.",
   },
   {
     icon: Layers,
@@ -152,7 +152,7 @@ function Hero() {
             </div>
             <div className="hero__stat">
               <dt>Maksimum puan</dt>
-              <dd>81.000</dd>
+              <dd>{formatNumber(MAX_LOCATE_TOTAL_SCORE)}</dd>
             </div>
           </dl>
         </div>
@@ -242,8 +242,9 @@ function ScoringSection() {
             Pusulan ne kadar yakınsa, puanın o kadar yüksek.
           </h2>
           <p className="section-lead">
-            Boş Haritada Bul&apos;da her soru 1000 puan değerinde. Tahminin ile ilin merkezi arasındaki kuş uçuşu mesafe
-            arttıkça puanın üstel olarak azalır; ilin merkezine dokunduğunda tam puan alırsın.
+            Boş Haritada Bul&apos;da her soru 1000 temel puan değerinde. Tahminin ile ilin merkezi arasındaki kuş uçuşu
+            mesafe arttıkça puanın üstel olarak azalır; ilin merkezine dokunduğunda tam puan alırsın. İl sınırları
+            içinde kalan her tahmin ayrıca +50 bonus puan kazandırır.
           </p>
 
           <ul className="scoring__facts">
@@ -267,7 +268,7 @@ function ScoringSection() {
           <div className="formula">
             <span className="formula__label">Formül</span>
             <code className="formula__code">
-              puan = 1000 × e<sup>−mesafe ÷ 200</sup>
+              puan = 1000 × e<sup>−mesafe ÷ 200</sup> + sınır içi 50 bonus
             </code>
           </div>
         </div>
@@ -278,7 +279,7 @@ function ScoringSection() {
               <h3 className="chart-card__title">Mesafe–puan eğrisi</h3>
               <p className="chart-card__sub">Boş Haritada Bul · tek soru için</p>
             </div>
-            <span className="badge badge--ink">0 – 1000 puan</span>
+            <span className="badge badge--ink">0 – 1050 puan</span>
           </div>
 
           <ScoreChart />
@@ -295,8 +296,8 @@ function ScoringSection() {
           <p className="chart-card__foot">
             <Flag size={17} aria-hidden="true" />
             <span>
-              Sınırlardan Seç ve Şehri Yaz&apos;da doğru cevap <strong>1000</strong>, yanlış cevap <strong>0</strong>{" "}
-              puandır.
+              Grafik temel puanı gösterir; il sınırı içi tahminlere <strong>+50</strong> bonus eklenir. Sınırlardan Seç
+              ve Şehri Yaz&apos;da doğru cevap <strong>1000</strong>, yanlış cevap <strong>0</strong> puandır.
             </span>
           </p>
         </div>

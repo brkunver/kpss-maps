@@ -42,7 +42,9 @@ function getAnnouncement(answer: GameAnswer | null) {
   }
 
   if (answer.mode === "locate") {
-    return `${target.name}: ${answer.score} puan. Tahminin gerçek konumdan ${formatDistance(answer.distanceKm)} uzakta.`
+    const bonusText = answer.bonusScore > 0 ? ` İl sınırları içi bonus: ${answer.bonusScore} puan.` : ""
+
+    return `${target.name}: ${answer.score} puan. Tahminin gerçek konumdan ${formatDistance(answer.distanceKm)} uzakta.${bonusText}`
   }
 
   return `${answer.correct ? "Doğru" : "Yanlış"}. Doğru cevap ${target.name}. ${answer.score} puan.`
@@ -118,7 +120,7 @@ export function GameStage({ mode, session }: GameStageProps) {
           <p className="prompt-text">Boş haritada tahmin ettiğin yere dokun. Sınırları boş ver, önce yerini düşün.</p>
           <div className="prompt-note">
             <span className="prompt-note__dot" aria-hidden="true" />
-            İlin merkezine yaklaştıkça puanın artar.
+            İlin merkezine yaklaştıkça puanın artar; il sınırı içinde tahmine bonus kazanırsın.
           </div>
         </div>
       )
@@ -173,6 +175,9 @@ export function GameStage({ mode, session }: GameStageProps) {
           <strong>{formatNumber(answer.score)}</strong>
           <span>puan</span>
         </div>
+        {answer.bonusScore > 0 ? (
+          <p className="feedback-bonus">İl sınırları içi bonus · +{formatNumber(answer.bonusScore)} puan</p>
+        ) : null}
         <h2 className={getTitleClass(target.name, "feedback-answer")}>
           {target.name}
           <span className="feedback-answer__code">{target.id}</span>
